@@ -1,0 +1,22 @@
+Creación de la base de datos y la colección:
+use student_performance
+db[“students”].find()
+
+Consultas basicas:
+db.students.insertOne({"school": "GP", "sex": "F", "age": 18, "address": "U", "famsize": "GT3", "Pstatus": "A", "Medu": 4, "Fedu": 3, "Mjob": "services", "Fjob": "teacher", "reason": "course", "guardian": "mother", "traveltime": 1, "studytime": 2, "failures": 0,
+"schoolsup": "no", "famsup": "yes", "paid": "no", "activities": "yes", "nursery": "yes", "higher": "yes", "internet": "yes", "romantic": "no", "famrel": 4, "freetime": 3, "goout": 3, "Dalc": 1, "Walc": 1, "health": 4, "absences": 6, "G1": 12, "G2": 13, "G3": 14})
+db.students.find().limit(5)
+db.students.updateOne({ sex: "M", age: 17 }, { $set: { studytime: 4 } })
+db.students.find({ sex: "M", age: 17 })
+db.students.deleteOne({ sex: "M", age: 17 })
+db.students.find({ sex: "M", age: 17 })
+
+Consultas de filtro y operador logico:
+db.students.find({ age: { $gt: 18 } })
+db.students.find({absences: { $gt: 10 }, G3: { $gt: 10 }})
+db.students.find({$and: [{ internet: "yes" },{ activities: "yes" }]})
+
+Consultas de agregación
+db.students.aggregate([{ $group: { _id: null, promedio_G3: { $avg: "$G3" } } }])
+db.students.aggregate([{ $group: { _id: "$school", total_estudiantes: { $sum: 1 } } }])
+db.students.aggregate([{ $group: { _id: "$sex", promedio_ausencias: { $avg: "$absences" } } }])
